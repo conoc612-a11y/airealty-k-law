@@ -4,7 +4,7 @@ import { pickLawSpec, resolveLawName } from "../resolver.js";
 import { resolveLaw, versionDocumentKeys } from "../versions.js";
 import { fetchArticle, fetchToc, buildArticle, splitArticleByParagraph } from "../articles.js";
 import { getArticleIndex, rangeOf, nearestFromIndex } from "../article_index.js";
-import { parseArticleRef, formatArticleRef, sameArticle, toJoCode } from "../jo.js";
+import { parseArticleRef, formatArticleRef, sameArticle, toJoCode, itemMatches, subitemMatches } from "../jo.js";
 import { LawError, invalid } from "../errors.js";
 import { mergeCache, paginateByBytes, cacheState } from "../envelope.js";
 import { readPrepared, writePrepared } from "../prepared_documents.js";
@@ -75,10 +75,10 @@ export function narrowScope(item, ref) {
   if (ref.paragraph) paragraphs = paragraphs.filter((p, i) => (p.no && circledIndex(p.no) === ref.paragraph) || (!p.no && i + 1 === ref.paragraph));
   if (!paragraphs.length) throw new LawError("ARTICLE_NOT_FOUND", `${item.label}에 제${ref.paragraph}항 없음`, { retryable: false, data: { validRange: `제1항~제${item.paragraphs.length}항`, code: "PARAGRAPH_NOT_FOUND" } });
   if (ref.item) {
-    paragraphs = paragraphs.map((p) => ({ ...p, items: (p.items || []).filter((it) => parseInt(it.no, 10) === ref.item) }));
+    paragraphs = paragraphs.map((p) => ({ ...p, items: (p.items || []).filter((it) => itemMatches(it.no, ref)) }));
     if (!paragraphs.some((p) => p.items?.length)) throw new LawError("ARTICLE_NOT_FOUND", `${scope} 호 없음`, { retryable: false, data: { code: "PARAGRAPH_NOT_FOUND" } });
     if (ref.subitem) {
-      paragraphs = paragraphs.map((p) => ({ ...p, items: p.items.map((it) => ({ ...it, subitems: (it.subitems || []).filter((s) => s.no.startsWith(ref.subitem)) })) }));
+      paragraphs = paragraphs.map((p) => ({ ...p, items: p.items.map((it) => ({ ...it, subitems: (it.subitems || []).filter((s) => subitemMatches(s.no, ref)) })) }));
       if (!paragraphs.some((p) => p.items.some((it) => it.subitems?.length))) throw new LawError("ARTICLE_NOT_FOUND", `${scope} 목 없음`, { retryable: false, data: { code: "PARAGRAPH_NOT_FOUND" } });
     }
   }

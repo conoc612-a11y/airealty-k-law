@@ -94,6 +94,8 @@ export async function ensureDictionary({ allowNetwork = true } = {}) {
     return state;
   }
   if (fresh || !allowNetwork) return state;
+  // 한 번 실행하고 끝나는 프로세스(스킬)는 뒤에서 받기를 시작하지 않는다 — 끝까지 받지 못하고 종료를 늦춘다. 갱신은 refreshDictionaryNow 로 따로 한다.
+  if (process.env.LAWMCP_DICTIONARY_BACKGROUND === "off") return state;
   if (!loading) {
     loading = fetchAll().then((d) => { state = d; writeDisk(d); return d; }).catch(() => state).finally(() => { loading = null; });
   }
@@ -130,6 +132,20 @@ export async function refreshDictionaryStep(progress, { pages = 20, maxAgeMs = 2
   state = d; if (remote) await remote.put(d);
   await progress.put(null);
   return { done: true, entries: d.entries.length, abbreviations: d.abbreviations.length };
+}
+
+/** 디스크 사전이 없거나 24시간이 지났는가(원격 저장소 모드는 cron이 갱신하므로 false). */
+export function dictionaryNeedsRefresh(now = Date.now()) {
+  if (remote) return false;
+  if (!state.entries.length) { const d = readDisk(); if (d) state = d; }
+  return !(state.entries.length && now - state.loadedAt < MAX_AGE);
+}
+
+/** 사전을 끝까지 받아 디스크에 쓴다(스킬의 warm 명령용). 이미 받는 중이면 그 작업을 기다린다. */
+export async function refreshDictionaryNow() {
+  loading ||= fetchAll().then((d) => { state = d; writeDisk(d); return d; }).finally(() => { loading = null; });
+  const d = await loading;
+  return { entries: d.entries.length, abbreviations: d.abbreviations.length };
 }
 
 export function dictionary() { return state; }

@@ -4,7 +4,7 @@ import { dirname } from "node:path";
 import { apiKey, scrub } from "./keys.js";
 import { LawError } from "./errors.js";
 
-export const BASE = process.env.LAWMCP_DRF_BASE || "http://www.law.go.kr/DRF/";
+export const BASE = process.env.LAWMCP_DRF_BASE || "https://www.law.go.kr/DRF/";
 const env = (k, d) => (process.env[k] != null && process.env[k] !== "" ? process.env[k] : d);
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
