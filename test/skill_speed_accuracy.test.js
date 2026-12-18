@@ -44,12 +44,12 @@ test("디스크 문서 저장소: 만료·다른 키는 돌려주지 않고, 정
   const store = createDiskDocumentStore({ bucket: "docs-unit" });
   const now = Date.now();
   await store.put("k-live", { v: 1 }, now, now + 60_000);
-  await store.put("k-dead", { v: 2 }, now, now + 5);
+  await store.put("k-dead", { v: 2 }, now, now + 300); // 여유 5ms 는 디스크가 느리면 쓰기 전에 만료돼 파일이 안 생긴다
   await store.put("k-past", { v: 3 }, now, now - 1); // 이미 만료 → 쓰지 않음
   assert.deepEqual((await store.get("k-live")).data, { v: 1 });
   assert.equal(await store.get("k-past"), null);
   assert.equal(await store.get("k-other", "k-live"), null, "보조 키의 값을 돌려주면 안 된다");
-  await new Promise((r) => setTimeout(r, 10));
+  await new Promise((r) => setTimeout(r, 350));
   assert.equal(await store.get("k-dead"), null);
   assert.equal(pruneDiskDocuments({ bucket: "docs-unit" }), 1);
   assert.deepEqual((await store.get("k-live")).data, { v: 1 });
