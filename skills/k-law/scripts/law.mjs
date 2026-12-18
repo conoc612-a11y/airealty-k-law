@@ -10,7 +10,7 @@ const root = process.env.AIREALTY_LAW_ROOT || (existsSync(join(repositoryRoot, "
 const dispatch = join(root, "src", "tool_dispatch.js");
 const entry = existsSync(dispatch) ? dispatch : join(root, "src", "registry.js");
 // OS 임시 폴더는 정리될 때 사전·연혁·조문 색인이 함께 사라지므로 사용자 홈 아래에 둔다.
-const cacheRoot = process.env.AIREALTY_LAW_CACHE_DIR || join(homedir(), ".cache", "airealty-law-skill");
+const cacheRoot = process.env.AIREALTY_LAW_CACHE_DIR || join(homedir(), ".cache", "k-law-skill");
 const lockFile = join(cacheRoot, "warm.lock");
 const LOCK_MS = 15 * 60_000;
 const usage = "article 법령명 조문 [YYYY-MM-DD] | cases 검색어 | case 판례ID | list | describe 도구명 | call 도구명 (JSON 표준입력) | warm";

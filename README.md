@@ -118,4 +118,4 @@ npm run http             # 기본 주소 127.0.0.1:3457, MCP 경로 /mcp
 
 ## 노동법 상담과 로컬 스킬
 
-원격 MCP에서는 `toolbox`로 `labor_assist`를 호출합니다. 이 저장소를 내려받아 `npm ci`를 실행하면 `npm run labor -- serve`로 로컬 웹 화면을 열 수 있습니다. [스킬 사용법](skills/airealty-law/SKILL.md)을 참고하세요. 스킬을 다른 위치에 설치할 때는 `AIREALTY_LAW_ROOT`에 이 저장소의 절대 경로를 지정하세요.
+원격 MCP에서는 `toolbox`로 `labor_assist`를 호출합니다. 이 저장소를 내려받아 `npm ci`를 실행하면 `npm run labor -- serve`로 로컬 웹 화면을 열 수 있습니다. [스킬 사용법](skills/k-law/SKILL.md)을 참고하세요. 스킬을 다른 위치에 설치할 때는 `AIREALTY_LAW_ROOT`에 이 저장소의 절대 경로를 지정하세요.

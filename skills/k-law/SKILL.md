@@ -1,9 +1,9 @@
 ---
-name: airealty-law
-description: 이 PC의 AIRealty LawMCP로 대한민국 법령의 현행·기준일별 조문과 판례 원문을 조회한다. 부동산·건축·세금·투자·채권추심 쟁점이나 법령명·사건번호를 근거로 공식 출처를 확인할 때 사용한다.
+name: k-law
+description: 이 PC의 K-LAW MCP로 대한민국 법령의 현행·기준일별 조문과 판례 원문을 조회한다. 부동산·건축·세금·투자·채권추심 쟁점이나 법령명·사건번호를 근거로 공식 출처를 확인할 때 사용한다.
 ---
 
-# AIRealty Law
+# K-LAW
 
 노동법 질문은 `node scripts/law.mjs labor qa "근로기준법 제60조"`, 연차 판례 검색은 `labor cases "연차유급휴가"`, 판례 전문은 `labor case "2021다227100"`를 사용한다. `labor consult "연차 상담"`의 missing 항목을 질문한 뒤 확인한 사실을 `--facts` JSON으로 함께 전달한다. 저장된 조문·판례는 자료 기준일, 시행일, 사건번호, 법원과 링크를 붙여 답한다. `metadata_only` 판례는 본문 미확인으로 표시하고 판단 근거로 인용하지 않는다. 법령해석례는 `labor interpretations "검색어"`로 검색하고 `labor interpretation "ID"`로 원문을 확인한다. 웹 화면은 `labor serve`로 실행한다.
 
