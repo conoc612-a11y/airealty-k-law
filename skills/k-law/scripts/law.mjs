@@ -101,9 +101,12 @@ async function main() {
   return {};
 }
 
-/** 출력이 다 나간 뒤 바로 끝낸다(남은 예열·재시도 타이머가 프로세스를 붙잡지 않게). */
+/** 스스로 끝나게 두고, 3초가 지나도 남은 타이머가 붙잡고 있으면 그때 끝낸다.
+ *  출력 직후 process.exit 하면 Windows(Node 24)에서 법제처 연결을 닫는 도중이라 Node 가 죽는다
+ *  (Assertion failed … src\\win\\async.c · 종료 코드 3221226505 — 출력은 정상인데 호출한 쪽은 실패로 본다). */
 function exitAfterFlush(code) {
-  process.stdout.write("", () => process.exit(code));
+  process.exitCode = code;
+  setTimeout(() => process.exit(code), 3000).unref();
 }
 
 main().then((state) => {
