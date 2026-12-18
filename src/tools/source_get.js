@@ -9,6 +9,7 @@ import { paginateByBytes, cacheState, mergeCache } from "../envelope.js";
 import { extractCitations } from "../citations.js";
 import { normalizeUpstreamLink, precedentViewerLink } from "../links.js";
 import { dictionary, loadDictionarySync } from "../dictionary.js";
+import { caseNoFromInput, caseNosInField } from "../casenos.js";
 
 const sourceEnum = z.enum(SOURCE_NAMES);
 
@@ -44,10 +45,10 @@ export async function fetchSourceBody(source, id) {
   return { root, hit, stale: !!stale };
 }
 
-/** 판례 사건번호 → ID (정확 일치만). 여러 건이면 AMBIGUOUS_NAME. */
+/** 판례 사건번호 → ID (번호 정확 일치, 병합 사건은 칸 안의 번호 중 하나와 일치). 여러 건이면 AMBIGUOUS_NAME. */
 export async function precedentIdByCaseNo(caseNo) {
   const r = await search("prec", { nb: caseNo, display: 20 }, { rowKeys: ["prec"], ttl: TTL.sourceBody });
-  const exact = r.rows.filter((x) => str(x["사건번호"]) === caseNo);
+  const exact = r.rows.filter((x) => caseNosInField(str(x["사건번호"])).includes(caseNo));
   if (!exact.length) throw new LawError("SOURCE_NOT_FOUND", `사건번호 ${caseNo} 판례 없음`, { retryable: false });
   if (exact.length > 1) throw new LawError("AMBIGUOUS_NAME", `사건번호 ${caseNo} 에 여러 판례`, { candidates: exact.map((x) => ({ id: str(x["판례일련번호"]), court: str(x["법원명"]), date: fmtDate(x["선고일자"]), title: str(x["사건명"]) })) });
   return { id: str(exact[0]["판례일련번호"]), hit: r.hit, stale: !!r.stale, row: exact[0] };
@@ -126,14 +127,14 @@ export default defineTool({
   schema: {
     source: sourceEnum,
     id: z.string().min(1).max(20).optional(),
-    caseNo: z.string().min(3).max(40).optional().describe("판례 사건번호(정확 일치)"),
+    caseNo: z.string().min(3).max(80).optional().describe("판례 사건번호(예: 2018다12345, 전체 인용도 가능)"),
     sections: z.array(z.string().max(20)).max(12).optional(),
     mode: z.enum(["full", "digest", "keywords"]).default("full"),
     maxBytes: S.maxBytes, part: S.part,
   },
   async handler(a) {
     let id = a.id; const cacheStates = [];
-    if (!id && a.caseNo) { if (a.source !== "precedent") throw invalid("caseNo 는 precedent 에서만"); const r = await precedentIdByCaseNo(a.caseNo.replace(/\s+/g, "")); id = r.id; cacheStates.push(cacheState(r)); }
+    if (!id && a.caseNo) { if (a.source !== "precedent") throw invalid("caseNo 는 precedent 에서만"); const r = await precedentIdByCaseNo(caseNoFromInput(a.caseNo)); id = r.id; cacheStates.push(cacheState(r)); }
     if (!id) throw invalid("id 또는 caseNo 필요");
     const { root, hit, stale } = await fetchSourceBody(a.source, id); cacheStates.push(stale ? "stale" : hit ? "hit" : "miss");
     const doc = buildSourceDoc(a.source, root, id, a.sections);

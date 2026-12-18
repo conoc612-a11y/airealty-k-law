@@ -65,3 +65,18 @@ export function toSubCode(n, branch = 0) {
 
 /** 같은 조인가(가지번호까지). */
 export function sameArticle(a, b) { return !!a && !!b && a.article === b.article && (a.branch || 0) === (b.branch || 0); }
+
+/** 본문의 호 번호("2.", "2의2.") → [호, 가지번호]. 못 읽으면 null. */
+export function parseItemNo(no) {
+  const m = String(no ?? "").replace(/\s+/g, "").match(/^(?:제)?(\d{1,3})(?:호)?(?:의(\d{1,3}))?/);
+  return m ? [+m[1], m[2] ? +m[2] : 0] : null;
+}
+/** 요청한 호(가지번호 포함)와 본문의 호 번호가 같은가. "제2호"는 "2의2."와 다르다. */
+export function itemMatches(no, ref) {
+  const p = parseItemNo(no);
+  return !!p && p[0] === ref.item && p[1] === (ref.itemBranch || 0);
+}
+/** 요청한 목과 본문의 목 번호("가.")가 같은가. 앞부분 일치가 아니라 정확 일치. */
+export function subitemMatches(no, ref) {
+  return String(no ?? "").replace(/[\s.]/g, "").replace(/목$/, "") === ref.subitem;
+}

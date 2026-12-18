@@ -78,3 +78,31 @@ export function findCaseNumbers(text, now = new Date()) {
 }
 
 export const isCaseNo = (s) => { const m = String(s || "").replace(/\s+/g, "").match(/^(19[5-9]\d|20\d\d)([가-힣]{1,4})(\d{1,7})$/); return !!m && CASE_CODES.has(m[2]); };
+
+/** 입력 → 사건번호 하나. "대법원 2019. 1. 1. 선고 2018다12345 판결" 같은 전체 인용에서도 번호만 뽑는다. 못 찾으면 공백만 지운 원문. */
+export function caseNoFromInput(input, now = new Date()) {
+  const text = String(input || "");
+  const found = findCaseNumbers(text, now)[0];
+  if (found) return found.caseNo;
+  // 공백이 빠지거나 섞인 입력("2018다 12345", "2018다12345판결"): 붙여 쓴 뒤 부호가 맞는 첫 번호
+  const compact = text.replace(/\s+/g, "");
+  for (const m of compact.matchAll(/(19[5-9]\d|20\d\d)([가-힣]{1,4})(\d{1,7})/g)) {
+    if (+m[1] <= now.getFullYear() + 1 && CASE_CODES.has(m[2])) return m[0];
+  }
+  return compact;
+}
+
+/** 판례 목록의 사건번호 칸 → 번호 목록. 병합 사건("2018다12345, 12352(병합)")은 뒤 번호에 앞 번호의 연도·부호를 붙인다. */
+export function caseNosInField(field) {
+  const out = [];
+  let prefix = null;
+  for (const raw of String(field || "").replace(/\([^)]*\)/g, "").split(/[,，·]/)) {
+    const t = raw.replace(/\s+/g, "");
+    if (!t) continue;
+    const m = t.match(/^(19[5-9]\d|20\d\d)([가-힣]{1,4})(\d{1,7})$/);
+    if (m) { prefix = m[1] + m[2]; out.push(t); }
+    else if (prefix && /^\d{1,7}$/.test(t)) out.push(prefix + t);
+    else out.push(t);
+  }
+  return out;
+}
