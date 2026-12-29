@@ -7,7 +7,7 @@ description: 이 PC의 K-LAW MCP로 대한민국 법령의 현행·기준일별 
 
 노동법 질문은 `node scripts/law.mjs labor qa "근로기준법 제60조"`, 연차 판례 검색은 `labor cases "연차유급휴가"`, 판례 전문은 `labor case "2021다227100"`를 사용한다. `labor consult "연차 상담"`의 missing 항목을 질문한 뒤 확인한 사실을 `--facts` JSON으로 함께 전달한다. 저장된 조문·판례는 자료 기준일, 시행일, 사건번호, 법원과 링크를 붙여 답한다. `metadata_only` 판례는 본문 미확인으로 표시하고 판단 근거로 인용하지 않는다. 법령해석례는 `labor interpretations "검색어"`로 검색하고 `labor interpretation "ID"`로 원문을 확인한다. 웹 화면은 `labor serve`로 실행한다.
 
-이 스킬 폴더의 `scripts/law.mjs`를 Node.js로 실행한다. 현재 작업 폴더가 다르면 스킬에서 제공된 절대 경로를 사용한다. 실행기는 이 PC의 LawMCP 소스를 불러와 법제처 HTTPS API에 직접 연결한다. 기존 로컬 인증값 `openlaw_API_KEY`를 사용한다.
+이 스킬 폴더의 `scripts/law.mjs`를 Node.js로 실행한다. 현재 작업 폴더가 다르면 스킬에서 제공된 절대 경로를 사용한다. 실행기는 이 PC의 AIRealty K-LAW 소스를 불러와 법제처 HTTPS API에 직접 연결한다. 기존 로컬 인증값 `openlaw_API_KEY`를 사용한다.
 
 | 필요한 자료 | 스킬 폴더에서 실행할 명령 |
 |---|---|
@@ -22,4 +22,4 @@ description: 이 PC의 K-LAW MCP로 대한민국 법령의 현행·기준일별 
 
 판례 링크는 조회 결과의 숫자 ID를 국가법령정보센터 판례 상세 주소 `https://www.law.go.kr/LSW/precInfoP.do?precSeq=<ID>`에 넣어 제시할 수 있다.
 
-기존 LawMCP의 다른 기능은 `node scripts/law.mjs list`로 찾고 `describe 도구명`으로 입력 형식을 확인한다. `call 도구명`에는 UTF-8 JSON 객체를 표준입력으로 보낸다. 예를 들어 사건번호를 이미 알면 `source_get`에 `source`를 `precedent`로, `caseNo`를 해당 사건번호로 지정한다.
+K-LAW의 다른 기능은 `node scripts/law.mjs list`로 찾고 `describe 도구명`으로 입력 형식을 확인한다. `call 도구명`에는 UTF-8 JSON 객체를 표준입력으로 보낸다. 예를 들어 사건번호를 이미 알면 `source_get`에 `source`를 `precedent`로, `caseNo`를 해당 사건번호로 지정한다.
