@@ -1,10 +1,33 @@
-# AIRealty LawMCP
+# AIRealty K-LAW
 
-> **AIRealty K-LAW는 유료입니다.** 설치 및 이용 전에 [유료 라이선스](LICENSE)를 확인해 주세요.
+**v0.1.6 · 한국 법령·판례 조사용 AI 스킬과 MCP 서버**
 
-AIRealty LawMCP는 **부동산 거래·건축·세금·투자·채권추심에 특화한 읽기 전용 MCP 서버**입니다. 연결한 AI에 질문하면 대한민국 법령과 판례를 찾아줍니다. 계약 당시 시행 중이던 건축법 조문, 주택 양도에 관한 조세심판례, 투자금 반환이나 추심금 분쟁을 다룬 판결을 조회할 수 있습니다.
+> **개인의 비상업적 이용은 무료입니다. 상업적 이용은 유료입니다.** 개인도 수익 사업에 활용할 때는 상업용 계약이 필요합니다. [이용 조건](LICENSE) · [상업용 계약 및 토큰 문의](mailto:conoc612@gmail.com)
 
-**그 밖에도 대한민국 법률 전반을 검색할 수 있습니다.** 법제처 국가법령정보 공동활용 API가 제공하는 범위에서 법령명이나 쟁점으로 검색합니다. 예를 들어 근로기준법과 부당해고 판례를 찾거나 개인정보 보호법의 제3자 제공 조문을 조회할 수 있습니다. [공식 API 활용가이드](https://open.law.go.kr/LSO/openApi/guideList.do)
+“계약일에 시행 중이던 건축법 제19조와 지금 조문을 비교하고, 관련 판례에서 실제로 인용한 부분을 찾아줘.”
+
+이런 질문을 하면 **MCP 서버**가 법제처 자료를 조회합니다. **스킬**은 AI에게 적용일을 구분하고, 판결 이유와 원문을 대조한 뒤 확인한 근거를 답변에 붙이도록 안내합니다. MCP만 연결해도 조회할 수 있습니다.
+
+## 어떤 방식으로 시작할까요?
+
+[설치 파일 받기](https://github.com/conoc612-a11y/airealty-lawmcp/releases/tag/v0.1.6) · [인증 및 설치 순서](USER_GUIDE.md) · [도구 목록](#도구-찾기)
+
+| 사용 환경 | 설치할 항목 | 필요한 인증 |
+| --- | --- | --- |
+| 내 PC에 서버를 설치하지 않고 이용 | 원격 MCP와 [원격 조사 스킬](skills/k-law-remote/SKILL.md) | 운영자 발급 개인 토큰 |
+| 내 법제처 인증값으로 AI에 도구 연결 | 로컬 MCP와 Node.js | 본인의 법제처 OC |
+| 로컬에서 스킬로 직접 조사 | [로컬 스킬](skills/k-law/SKILL.md)과 K-LAW 소스, Node.js | 본인의 법제처 OC |
+
+**[설치 안내서 열기](USER_GUIDE.md)** · [Codex](USER_GUIDE.md#codex) · [Claude Code](USER_GUIDE.md#claude-code) · [OpenCode](USER_GUIDE.md#opencode) · [Claude 앱](USER_GUIDE.md#claude-app) · [VS Code와 기타 도구](USER_GUIDE.md#editors)
+
+무료 이용자도 원격 연결에는 개인 토큰이 필요합니다. 원격 스킬에 토큰이 들어 있지 않습니다. 로컬 스킬은 실행 스크립트가 포함된 폴더 전체를 설치하세요.
+
+## v0.1.6 변경 사항
+
+- 원격 조사 스킬을 저장소에 포함했습니다. 로컬 스킬과 원격 스킬의 설치 절차를 분리했습니다.
+- 법령명·시행일 조회는 법제처 API와 캐시를 사용합니다. [법제처 제공 목록](https://open.law.go.kr/LSO/openApi/guideList.do)에서 조회 범위를 확인할 수 있습니다.
+- 연차 상담용 저장 자료를 **2026-12-29**에 갱신했습니다. [근로기준법](https://www.law.go.kr/법령/근로기준법) 2026-12-10 시행본 제2·11·18·36·60·61·62조와 판례 23건입니다. 22건은 전문을 확인했고 2023구합85130은 목록 정보만 있습니다.
+- 저장된 노동법 조문과 판례의 검색용 문자열을 한 번만 정리합니다. 필수 조문이나 적용일이 누락되면 갱신을 중단합니다.
 
 ## 주요 기능과 확인된 성능
 
@@ -61,31 +84,6 @@ AIRealty LawMCP는 **부동산 거래·건축·세금·투자·채권추심에 �
 
 이어서 “갱신 거절과 관련된 판례를 찾아서 법원명·선고일·사건번호·원문 링크를 보여줘”라고 요청할 수 있습니다. 판례 목록에 있어도 MCP에서 본문을 가져오지 못하는 항목이 있습니다. 이때는 결과의 링크나 사건번호로 원문을 확인합니다. 사건번호 점검 결과에는 **형식이 맞는지**와 **법제처 판례 검색에서 찾았는지**가 따로 표시됩니다.
 
-## 연결하기
-
-아래 `claude` 명령은 Claude Code CLI가 설치된 환경에서 실행합니다. 다른 MCP 클라이언트의 설정 예시는 연결 안내에 있습니다. [클라이언트별 설정](https://github.com/conoc612-a11y/airealty-lawmcp/blob/main/USER_GUIDE.md)
-
-**호스팅 서버**에 연결하려면 운영자에게 받은 토큰으로 다음 명령을 실행합니다. 꺾쇠괄호 부분을 해당 값으로 바꿉니다.
-
-```bash
-claude mcp add --transport http airealty-law "https://bhgijvaxxjnocgfnaaeu.supabase.co/functions/v1/airealty-lawmcp/mcp?forceFunctionRegion=ap-northeast-2" --header "Authorization: Bearer <발급받은 토큰>"
-claude mcp list
-```
-
-기본 원격 주소는 서울 리전에 직접 연결합니다. 기존에 연결한 서버 주소 `https://law.airealty.co.kr/mcp`도 계속 사용할 수 있습니다.
-
-**자기 PC에서 실행**하려면 Node.js 20 이상과 법제처 API 인증값(OC)을 준비합니다. 다음 명령의 경로를 실제 설치 위치로 바꿉니다. [법제처 공동활용 신청](https://open.law.go.kr)
-
-```bash
-git clone https://github.com/conoc612-a11y/airealty-lawmcp
-cd airealty-lawmcp
-npm ci
-claude mcp add airealty-law -e "openlaw_API_KEY=<내 인증값>" -- node "/절대경로/airealty-lawmcp/src/index.js"
-claude mcp list
-```
-
-원격 연결은 호스팅 서버가 요청을 처리하고, 로컬 연결은 내 PC에서 서버를 실행합니다. 계약서 점검과 기간·이자 계산은 서버 내부에서 처리하며, 법령·판례 조회에는 법제처 API를 사용합니다. 사무소 문서 검색은 로컬 서버에 `LAWMCP_CASES_DIR`로 지정한 폴더를 읽고 파일 경로와 일치 구절 일부를 호출한 클라이언트에 반환합니다. 검색할 문서는 UTF-8 텍스트 파일(`.txt`, `.md`, `.csv`, `.json`, `.xml`)로 준비하세요. PDF·한글 문서는 본문을 텍스트로 내보낸 뒤 검색할 수 있습니다.
-
 ## 도구 찾기
 
 | 하려는 일 | 도구 |
@@ -116,7 +114,7 @@ npm run http             # 기본 주소 127.0.0.1:3457, MCP 경로 /mcp
 
 제품 범위와 기능별 검수 기준은 PRD에 정리했습니다. [PRD 읽기](PRD.md)
 
-서버 소스는 별도의 유료 이용 계약에 따라 제공합니다. 조회한 법령·판례 등은 각 결과의 원문 출처와 제공기관의 이용조건을 확인하세요. [소스 라이선스](https://github.com/conoc612-a11y/airealty-lawmcp/blob/main/LICENSE) · [법제처 국가법령정보 공동활용](https://open.law.go.kr)
+개인의 비상업적 이용은 무료이며 상업적 이용은 유료입니다. 조회한 법령·판례 등은 각 결과의 원문 출처와 제공기관의 이용조건을 확인하세요. [소스 라이선스](https://github.com/conoc612-a11y/airealty-lawmcp/blob/main/LICENSE) · [법제처 국가법령정보 공동활용](https://open.law.go.kr)
 
 ## 노동법 상담과 로컬 스킬
 

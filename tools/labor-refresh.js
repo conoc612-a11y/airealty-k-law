@@ -12,7 +12,12 @@ async function required(tool, args) {
   return r;
 }
 
-const law = await required(article, {lawId:"001872",articles:[2,11,18,36,60,61,62].map(n=>"제"+n+"조"),format:"text"});
+const requested = [2,11,18,36,60,61,62];
+const law = await required(article, {lawId:"001872",articles:requested.map(n=>"제"+n+"조"),format:"text"});
+if (law.law?.lawId !== "001872" || !law.meta.asOf || !law.law.effectiveDate ||
+    law.law.effectiveDate > law.meta.asOf || !requested.every(n => law.items.some(a => a.article === n && a.text?.trim()))) {
+  throw Error("법령판 또는 필수 조문 누락으로 기존 자료를 유지합니다.");
+}
 const retrievedAt = new Date().toISOString();
 const queries = ["연차유급휴가", "연차휴가"];
 const records = new Map();

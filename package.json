@@ -1,9 +1,9 @@
 {
   "name": "airealty-lawmcp",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "private": true,
   "type": "module",
-  "description": "법제처 국가법령정보 Open API(DRF) 기반 airealty 법령 MCP 서버",
+  "description": "AIRealty K-LAW · 한국 법령·판례 조사 스킬과 MCP 서버",
   "bin": {
     "airealty-lawmcp": "src/index.js"
   },

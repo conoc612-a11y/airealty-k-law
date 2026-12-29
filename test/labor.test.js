@@ -55,3 +55,10 @@ test("로컬 웹 조회와 출처 확인",async t=>{
   assert.equal((await res.json()).items[0].articles[0].article,60);
   assert.equal((await fetch(base+"/query",{method:"POST",headers:{Origin:"https://example.com"}})).status,403);
 });
+test("연차 검색 결과를 변경해도 다음 검색의 정렬과 건수는 유지된다",()=>{
+  const rows=query("cases","연차휴가").cases;
+  const ids=rows.map(c=>c.id);
+  assert.ok(ids.length>1);
+  rows.pop();
+  assert.deepEqual(query("cases","연차휴가").cases.map(c=>c.id),ids);
+});

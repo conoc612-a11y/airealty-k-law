@@ -23,22 +23,29 @@ function inferFacts(query, specified) {
   return {...f,...specified};
 }
 const provenance = {provider:snapshot.provider,retrievedAt:snapshot.retrievedAt,asOf:snapshot.asOf,lawId:snapshot.law.lawId,version:snapshot.law.mst,effectiveDate:snapshot.law.effectiveDate};
+const stop=new Set(["관련","관한","근로기준법","근기법","조문","판례","규정","무엇","어떻게","대하여","있나요","알려줘","알려주세요","찾아줘","무엇인가요","궁금합니다","있습니다","주세요","가능한가요"]);
 function searchTerms(query){
-  const stop=new Set(["관련","관한","근로기준법","근기법","조문","판례","규정","무엇","어떻게","대하여","있나요","알려줘","알려주세요","찾아줘","무엇인가요","궁금합니다","있습니다","주세요","가능한가요"]);
   const words=(query.match(/[가-힣A-Za-z0-9]{2,}/g)||[]).map(w=>w.replace(/(?:에서는|에서|으로|에\s*대한|에게|인가요|은|는|이|가|의|을|를|와|과|에)$/,""));
   return [...new Set(words.filter(w=>w.length>=2 && !stop.has(w)))];
 }
-function lexical(rows,query,fields){
+// 한 번 로드한 자료의 검색용 문자열만 정규화한다. 응답에는 원문을 그대로 쓴다.
+function indexRows(rows,field){
+  return rows.map(row=>({row,title:String(row.title||"").replace(/\s/g,""),body:String(row[field]||"").replace(/\s/g,"")}));
+}
+const articleIndex=indexRows(snapshot.articles,"text");
+const caseIndex=indexRows(snapshot.cases,"excerpt");
+const annualCases=caseIndex.filter(({title,body})=>/연차.{0,8}(?:휴가|수당)|연간유급휴가/.test(title+body)).map(x=>x.row);
+function lexical(rows,query){
   const terms=searchTerms(query);
   if(!terms.length)return [];
-  return rows.map(row=>{
-    const [title,body]=fields(row).map(x=>String(x||"").replace(/\s/g,""));
+  const minimum=Math.min(terms.length,Math.max(2,Math.ceil(terms.length*0.6)));
+  return rows.map(({row,title,body})=>{
     let count=0,score=0;
     for(const term of terms){
       if(title.includes(term)){count++;score+=4;}
       else if(body.includes(term)){count++;score++;}
     }
-    return {row,score:count>=Math.min(terms.length,Math.max(2,Math.ceil(terms.length*0.6)))?score:0};
+    return {row,score:count>=minimum?score:0};
   }).filter(x=>x.score).sort((a,b)=>b.score-a.score).map(x=>x.row);
 }
 function foreignLaw(query){
@@ -49,7 +56,7 @@ function articlesFor(query) {
   const match = [...query.matchAll(/(?:제\s*)?(\d+)\s*조(?:\s*의\s*(\d+))?/g)];
   if(foreignLaw(query))return [];
   const numbers = match.length ? match.filter(m=>!m[2]).map(m=>Number(m[1])) : topics.filter(([,re])=>re.test(query)).map(([n])=>n);
-  if(!match.length && !numbers.length) return lexical(snapshot.articles,query,a=>[a.title,a.text]).slice(0,3);
+  if(!match.length && !numbers.length) return lexical(articleIndex,query).slice(0,3);
   return [...new Set(numbers)].map(n=>snapshot.articles.find(a=>a.article===n)).filter(Boolean);
 }
 function caseRows(query) {
@@ -60,7 +67,7 @@ function caseRows(query) {
   if (!q) return [];
   const annual=/연차|연간유급휴가/.test(q);
   if(foreignLaw(query))return [];
-  const rows=annual ? snapshot.cases.filter(c=>/연차.{0,8}(?:휴가|수당)|연간유급휴가/.test(compact(c.title+" "+c.excerpt))) : lexical(snapshot.cases,query,c=>[c.title,c.excerpt]);
+  const rows=annual ? annualCases.slice() : lexical(caseIndex,query);
   const preferred=["2021다227100","2022다245419"];
   return rows.sort((a,b)=> (preferred.includes(a.caseNo)?preferred.indexOf(a.caseNo):9) - (preferred.includes(b.caseNo)?preferred.indexOf(b.caseNo):9));
 }
