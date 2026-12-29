@@ -1,6 +1,11 @@
-# AIRealty K-LAW
+# AIRealty K-LAW · Skill + MCP
 
-**v0.1.6 · 한국 법령·판례 조사용 AI 스킬과 MCP 서버**
+**한국 법령·판례 조사 스킬과 MCP 서버를 함께 제공합니다.** · v0.1.6
+
+- **Skill(스킬)**은 AI가 시행일을 구분하고 조문과 판례 원문을 대조해 근거를 제시하도록 안내합니다.
+- **MCP(서버)**는 AI가 법제처 자료를 검색하고 원문을 조회할 수 있게 합니다.
+
+두 기능을 함께 쓰려면 아래에서 스킬을 설치하고 MCP를 연결하세요. MCP만 연결해도 자료 조회가 가능합니다.
 
 > **개인의 비상업적 이용은 무료입니다. 상업적 이용은 유료입니다.** 개인도 수익 사업에 활용할 때는 상업용 계약이 필요합니다. [이용 조건](LICENSE) · [상업용 계약 및 토큰 문의](mailto:conoc612@gmail.com)
 
@@ -8,8 +13,8 @@
 
 | 방식 | 필요한 인증 | 시작하기 |
 | --- | --- | --- |
-| 원격 MCP | 운영자 발급 개인 토큰 | [원격 스킬 ZIP](https://github.com/conoc612-a11y/airealty-lawmcp/releases/download/v0.1.6/k-law-remote.zip) · [연결 안내](USER_GUIDE.md) |
-| 내 PC에서 실행 | 본인의 법제처 OC | [서버 소스](https://github.com/conoc612-a11y/airealty-lawmcp/archive/refs/tags/v0.1.6.zip) · [로컬 스킬 ZIP](https://github.com/conoc612-a11y/airealty-lawmcp/releases/download/v0.1.6/k-law.zip) |
+| 원격 MCP | 운영자 발급 개인 토큰 | [원격 스킬 ZIP](https://github.com/conoc612-a11y/airealty-k-law/releases/download/v0.1.6/k-law-remote.zip) · [연결 안내](USER_GUIDE.md) |
+| 내 PC에서 실행 | 본인의 법제처 OC | [서버 소스](https://github.com/conoc612-a11y/airealty-k-law/archive/refs/tags/v0.1.6.zip) · [로컬 스킬 ZIP](https://github.com/conoc612-a11y/airealty-k-law/releases/download/v0.1.6/k-law.zip) |
 
 스킬 ZIP만으로 MCP 서버가 연결되지는 않습니다. 원격은 무료 이용자도 개인 토큰이 필요하며 ZIP에 토큰이 포함되지 않습니다. 로컬은 Node.js와 서버 소스가 필요합니다. 로컬 스킬은 실행 스크립트를 포함한 폴더 전체를 설치하세요.
 
@@ -17,13 +22,11 @@
 
 [Codex](USER_GUIDE.md#codex) · [Claude Code](USER_GUIDE.md#claude-code) · [Claude 앱](USER_GUIDE.md#claude-app) · [OpenCode](USER_GUIDE.md#opencode) · [VS Code와 기타 도구](USER_GUIDE.md#editors)
 
-[설치 안내서](USER_GUIDE.md) · [전체 설치 파일](https://github.com/conoc612-a11y/airealty-lawmcp/releases/tag/v0.1.6) · [도구 목록](#도구-찾기)
+[설치 안내서](USER_GUIDE.md) · [전체 설치 파일](https://github.com/conoc612-a11y/airealty-k-law/releases/tag/v0.1.6) · [도구 목록](#도구-찾기)
 
 ## 질문 예시
 
 “계약일에 시행 중이던 건축법 제19조와 지금 조문을 비교하고, 관련 판례에서 실제로 인용한 부분을 찾아줘.”
-
-이런 질문을 하면 **MCP 서버**가 법제처 자료를 조회합니다. **스킬**은 AI에게 적용일을 구분하고, 판결 이유와 원문을 대조한 뒤 확인한 근거를 답변에 붙이도록 안내합니다. MCP만 연결해도 조회할 수 있습니다.
 
 ## v0.1.6 변경 사항
 
@@ -117,7 +120,7 @@ npm run http             # 기본 주소 127.0.0.1:3457, MCP 경로 /mcp
 
 제품 범위와 기능별 검수 기준은 PRD에 정리했습니다. [PRD 읽기](PRD.md)
 
-개인의 비상업적 이용은 무료이며 상업적 이용은 유료입니다. 조회한 법령·판례 등은 각 결과의 원문 출처와 제공기관의 이용조건을 확인하세요. [소스 라이선스](https://github.com/conoc612-a11y/airealty-lawmcp/blob/main/LICENSE) · [법제처 국가법령정보 공동활용](https://open.law.go.kr)
+개인의 비상업적 이용은 무료이며 상업적 이용은 유료입니다. 조회한 법령·판례 등은 각 결과의 원문 출처와 제공기관의 이용조건을 확인하세요. [소스 라이선스](https://github.com/conoc612-a11y/airealty-k-law/blob/main/LICENSE) · [법제처 국가법령정보 공동활용](https://open.law.go.kr)
 
 ## 노동법 상담과 로컬 스킬
 

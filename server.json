@@ -2,10 +2,10 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "kr.co.airealty/lawmcp",
   "title": "AIRealty K-LAW",
-  "description": "한국 법령·판례 조사용 MCP 서버. 핵심 도구 12개와 보조 도구 16개. 개인 비상업용 무료, 상업용 유료.",
+  "description": "한국 법령·판례 조사용 Skill + MCP. 핵심 도구 12개와 보조 도구 16개. 개인 비상업용 무료, 상업용 유료.",
   "version": "0.1.6",
   "websiteUrl": "https://airealty.co.kr",
-  "repository": { "url": "https://github.com/conoc612-a11y/airealty-lawmcp", "source": "github" },
+  "repository": { "url": "https://github.com/conoc612-a11y/airealty-k-law", "source": "github" },
   "remotes": [
     {
       "type": "streamable-http",

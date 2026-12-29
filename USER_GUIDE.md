@@ -1,4 +1,4 @@
-# AIRealty K-LAW 설치 안내 · v0.1.6
+# AIRealty K-LAW · Skill + MCP 설치 안내 · v0.1.6
 
 > **개인의 비상업적 이용은 무료입니다. 상업적 이용은 유료입니다.** 개인도 수익 사업에 활용할 때는 상업용 계약이 필요합니다. [이용 조건](LICENSE) · [상업용 계약 및 토큰 문의](mailto:conoc612@gmail.com)
 
@@ -34,8 +34,8 @@ export KLAW_TOKEN
 저장소 접근 권한이 있으면 아래 명령을 실행합니다. 압축 파일을 받았다면 풀고 `package.json`이 있는 폴더에서 `npm ci`부터 실행합니다. 비공개 저장소에 접근할 수 없으면 운영자에게 설치본을 요청하세요.
 
 ```bash
-git clone https://github.com/conoc612-a11y/airealty-lawmcp.git
-cd airealty-lawmcp
+git clone https://github.com/conoc612-a11y/airealty-k-law.git
+cd airealty-k-law
 npm ci
 npm test
 node -p "require('node:path').resolve('src/index.js').split(require('node:path').sep).join('/')"
@@ -167,7 +167,7 @@ env_vars = ["openlaw_API_KEY"]
 <a id="skills"></a>
 ## 3. 스킬 추가하기
 
-[원격 스킬 ZIP](https://github.com/conoc612-a11y/airealty-lawmcp/releases/download/v0.1.6/k-law-remote.zip) · [로컬 스킬 ZIP](https://github.com/conoc612-a11y/airealty-lawmcp/releases/download/v0.1.6/k-law.zip) · [서버 소스](https://github.com/conoc612-a11y/airealty-lawmcp/archive/refs/tags/v0.1.6.zip)
+[원격 스킬 ZIP](https://github.com/conoc612-a11y/airealty-k-law/releases/download/v0.1.6/k-law-remote.zip) · [로컬 스킬 ZIP](https://github.com/conoc612-a11y/airealty-k-law/releases/download/v0.1.6/k-law.zip) · [서버 소스](https://github.com/conoc612-a11y/airealty-k-law/archive/refs/tags/v0.1.6.zip)
 
 저장소 접근 권한이 있어야 다운로드할 수 있습니다. 로컬 스킬 ZIP은 서버 소스를 별도로 준비하세요.
 
@@ -233,7 +233,7 @@ node scripts/law.mjs article "건축법" "제19조"
 ## 문의
 
 운영자: conoc612@gmail.com (토큰 발급·재발급·폐기, 오류 신고)
-소스·이슈: https://github.com/conoc612-a11y/airealty-lawmcp
+소스·이슈: https://github.com/conoc612-a11y/airealty-k-law
 
 ## 노동법 상담
 

@@ -1,10 +1,11 @@
 {
-  "name": "airealty-lawmcp",
+  "name": "airealty-k-law",
   "version": "0.1.6",
   "private": true,
   "type": "module",
   "description": "AIRealty K-LAW · 한국 법령·판례 조사 스킬과 MCP 서버",
   "bin": {
+    "airealty-k-law": "src/index.js",
     "airealty-lawmcp": "src/index.js"
   },
   "scripts": {
@@ -28,6 +29,6 @@
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
-    "url": "https://github.com/conoc612-a11y/airealty-lawmcp.git"
+    "url": "https://github.com/conoc612-a11y/airealty-k-law.git"
   }
 }
