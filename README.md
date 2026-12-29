@@ -1,6 +1,6 @@
 # AIRealty K-LAW · Skill + MCP
 
-**한국 법령·판례 조사 스킬과 MCP 서버를 함께 제공합니다.** · v0.1.6
+**한국 법령·판례 조사 스킬과 MCP 서버를 함께 제공합니다.** · v0.1.7
 
 - **Skill(스킬)**은 AI가 시행일을 구분하고 조문과 판례 원문을 대조해 근거를 제시하도록 안내합니다.
 - **MCP(서버)**는 AI가 법제처 자료를 검색하고 원문을 조회할 수 있게 합니다.
@@ -13,8 +13,8 @@
 
 | 방식 | 필요한 인증 | 시작하기 |
 | --- | --- | --- |
-| 원격 MCP | 운영자 발급 개인 토큰 | [원격 스킬 ZIP](https://github.com/conoc612-a11y/airealty-k-law/releases/download/v0.1.6/k-law-remote.zip) · [연결 안내](USER_GUIDE.md) |
-| 내 PC에서 실행 | 본인의 법제처 OC | [서버 소스](https://github.com/conoc612-a11y/airealty-k-law/archive/refs/tags/v0.1.6.zip) · [로컬 스킬 ZIP](https://github.com/conoc612-a11y/airealty-k-law/releases/download/v0.1.6/k-law.zip) |
+| 원격 MCP | 운영자 발급 개인 토큰 | [원격 스킬 ZIP](https://github.com/conoc612-a11y/airealty-k-law/releases/download/v0.1.7/k-law-remote.zip) · [연결 안내](USER_GUIDE.md) |
+| 내 PC에서 실행 | 본인의 법제처 OC | [서버 소스](https://github.com/conoc612-a11y/airealty-k-law/archive/refs/tags/v0.1.7.zip) · [로컬 스킬 ZIP](https://github.com/conoc612-a11y/airealty-k-law/releases/download/v0.1.7/k-law.zip) |
 
 스킬 ZIP만으로 MCP 서버가 연결되지는 않습니다. 원격은 무료 이용자도 개인 토큰이 필요하며 ZIP에 토큰이 포함되지 않습니다. 로컬은 Node.js와 서버 소스가 필요합니다. 로컬 스킬은 실행 스크립트를 포함한 폴더 전체를 설치하세요.
 
@@ -22,11 +22,16 @@
 
 [Codex](USER_GUIDE.md#codex) · [Claude Code](USER_GUIDE.md#claude-code) · [Claude 앱](USER_GUIDE.md#claude-app) · [OpenCode](USER_GUIDE.md#opencode) · [VS Code와 기타 도구](USER_GUIDE.md#editors)
 
-[설치 안내서](USER_GUIDE.md) · [전체 설치 파일](https://github.com/conoc612-a11y/airealty-k-law/releases/tag/v0.1.6) · [도구 목록](#도구-찾기)
+[설치 안내서](USER_GUIDE.md) · [전체 설치 파일](https://github.com/conoc612-a11y/airealty-k-law/releases/tag/v0.1.7) · [도구 목록](#도구-찾기)
 
 ## 질문 예시
 
 “계약일에 시행 중이던 건축법 제19조와 지금 조문을 비교하고, 관련 판례에서 실제로 인용한 부분을 찾아줘.”
+
+## v0.1.7 변경 사항
+
+- MCP SDK 버전을 1.32.3으로 고정하고 하위 패키지 보안 업데이트를 적용했습니다.
+- 기존 사용자는 소스를 갱신한 후 `npm ci`를 실행하고 로컬 MCP를 다시 시작하세요. 원격 사용자는 주소와 토큰을 그대로 사용합니다.
 
 ## v0.1.6 변경 사항
 

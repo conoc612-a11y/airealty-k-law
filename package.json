@@ -1,6 +1,6 @@
 {
   "name": "airealty-k-law",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "private": true,
   "type": "module",
   "description": "AIRealty K-LAW · 한국 법령·판례 조사 스킬과 MCP 서버",
@@ -23,7 +23,7 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@modelcontextprotocol/sdk": "1.32.3",
     "zod": "^4.6.7"
   },
   "license": "SEE LICENSE IN LICENSE",

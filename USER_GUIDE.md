@@ -1,4 +1,4 @@
-# AIRealty K-LAW · Skill + MCP 설치 안내 · v0.1.6
+# AIRealty K-LAW · Skill + MCP 설치 안내 · v0.1.7
 
 > **개인의 비상업적 이용은 무료입니다. 상업적 이용은 유료입니다.** 개인도 수익 사업에 활용할 때는 상업용 계약이 필요합니다. [이용 조건](LICENSE) · [상업용 계약 및 토큰 문의](mailto:conoc612@gmail.com)
 
@@ -167,7 +167,7 @@ env_vars = ["openlaw_API_KEY"]
 <a id="skills"></a>
 ## 3. 스킬 추가하기
 
-[원격 스킬 ZIP](https://github.com/conoc612-a11y/airealty-k-law/releases/download/v0.1.6/k-law-remote.zip) · [로컬 스킬 ZIP](https://github.com/conoc612-a11y/airealty-k-law/releases/download/v0.1.6/k-law.zip) · [서버 소스](https://github.com/conoc612-a11y/airealty-k-law/archive/refs/tags/v0.1.6.zip)
+[원격 스킬 ZIP](https://github.com/conoc612-a11y/airealty-k-law/releases/download/v0.1.7/k-law-remote.zip) · [로컬 스킬 ZIP](https://github.com/conoc612-a11y/airealty-k-law/releases/download/v0.1.7/k-law.zip) · [서버 소스](https://github.com/conoc612-a11y/airealty-k-law/archive/refs/tags/v0.1.7.zip)
 
 저장소 접근 권한이 있어야 다운로드할 수 있습니다. 로컬 스킬 ZIP은 서버 소스를 별도로 준비하세요.
 
@@ -195,7 +195,7 @@ node scripts/law.mjs article "건축법" "제19조"
 
 새 대화에서 아래 질문을 순서대로 입력합니다.
 
-1. “K-LAW의 toolbox에서 list를 실행하고 보조 도구 수를 알려줘.” v0.1.6 기준 보조 도구는 16개입니다. 이 단계는 MCP 연결 확인용입니다.
+1. “K-LAW의 toolbox에서 list를 실행하고 보조 도구 수를 알려줘.” v0.1.7 기준 보조 도구는 16개입니다. 이 단계는 MCP 연결 확인용입니다.
 2. “article_get으로 건축법 제19조를 조회하고 법령명, 기준일, 시행일과 공식 링크를 알려줘.” 이 단계에서 실제 조문을 확인합니다.
 3. 스킬을 설치했다면 “K-LAW 스킬로 2024년 3월 1일 당시의 건축법 제19조와 현행을 비교해 줘.”라고 요청합니다. 각 시행일과 근거 링크가 구분되는지 확인합니다.
 
