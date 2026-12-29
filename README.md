@@ -4,23 +4,26 @@
 
 > **개인의 비상업적 이용은 무료입니다. 상업적 이용은 유료입니다.** 개인도 수익 사업에 활용할 때는 상업용 계약이 필요합니다. [이용 조건](LICENSE) · [상업용 계약 및 토큰 문의](mailto:conoc612@gmail.com)
 
+## 사용할 환경을 선택하세요
+
+| 방식 | 필요한 인증 | 시작하기 |
+| --- | --- | --- |
+| 원격 MCP | 운영자 발급 개인 토큰 | [원격 스킬 ZIP](https://github.com/conoc612-a11y/airealty-lawmcp/releases/download/v0.1.6/k-law-remote.zip) · [연결 안내](USER_GUIDE.md) |
+| 내 PC에서 실행 | 본인의 법제처 OC | [서버 소스](https://github.com/conoc612-a11y/airealty-lawmcp/archive/refs/tags/v0.1.6.zip) · [로컬 스킬 ZIP](https://github.com/conoc612-a11y/airealty-lawmcp/releases/download/v0.1.6/k-law.zip) |
+
+스킬 ZIP만으로 MCP 서버가 연결되지는 않습니다. 원격은 무료 이용자도 개인 토큰이 필요하며 ZIP에 토큰이 포함되지 않습니다. 로컬은 Node.js와 서버 소스가 필요합니다. 로컬 스킬은 실행 스크립트를 포함한 폴더 전체를 설치하세요.
+
+## 앱별 설치 안내
+
+[Codex](USER_GUIDE.md#codex) · [Claude Code](USER_GUIDE.md#claude-code) · [Claude 앱](USER_GUIDE.md#claude-app) · [OpenCode](USER_GUIDE.md#opencode) · [VS Code와 기타 도구](USER_GUIDE.md#editors)
+
+[설치 안내서](USER_GUIDE.md) · [전체 설치 파일](https://github.com/conoc612-a11y/airealty-lawmcp/releases/tag/v0.1.6) · [도구 목록](#도구-찾기)
+
+## 질문 예시
+
 “계약일에 시행 중이던 건축법 제19조와 지금 조문을 비교하고, 관련 판례에서 실제로 인용한 부분을 찾아줘.”
 
 이런 질문을 하면 **MCP 서버**가 법제처 자료를 조회합니다. **스킬**은 AI에게 적용일을 구분하고, 판결 이유와 원문을 대조한 뒤 확인한 근거를 답변에 붙이도록 안내합니다. MCP만 연결해도 조회할 수 있습니다.
-
-## 어떤 방식으로 시작할까요?
-
-[설치 파일 받기](https://github.com/conoc612-a11y/airealty-lawmcp/releases/tag/v0.1.6) · [인증 및 설치 순서](USER_GUIDE.md) · [도구 목록](#도구-찾기)
-
-| 사용 환경 | 설치할 항목 | 필요한 인증 |
-| --- | --- | --- |
-| 내 PC에 서버를 설치하지 않고 이용 | 원격 MCP와 [원격 조사 스킬](skills/k-law-remote/SKILL.md) | 운영자 발급 개인 토큰 |
-| 내 법제처 인증값으로 AI에 도구 연결 | 로컬 MCP와 Node.js | 본인의 법제처 OC |
-| 로컬에서 스킬로 직접 조사 | [로컬 스킬](skills/k-law/SKILL.md)과 K-LAW 소스, Node.js | 본인의 법제처 OC |
-
-**[설치 안내서 열기](USER_GUIDE.md)** · [Codex](USER_GUIDE.md#codex) · [Claude Code](USER_GUIDE.md#claude-code) · [OpenCode](USER_GUIDE.md#opencode) · [Claude 앱](USER_GUIDE.md#claude-app) · [VS Code와 기타 도구](USER_GUIDE.md#editors)
-
-무료 이용자도 원격 연결에는 개인 토큰이 필요합니다. 원격 스킬에 토큰이 들어 있지 않습니다. 로컬 스킬은 실행 스크립트가 포함된 폴더 전체를 설치하세요.
 
 ## v0.1.6 변경 사항
 
