@@ -1,5 +1,7 @@
 # AIRealty LawMCP
 
+> **AIRealty K-LAW는 유료입니다.** 설치 및 이용 전에 [유료 라이선스](LICENSE)를 확인해 주세요.
+
 AIRealty LawMCP는 **부동산 거래·건축·세금·투자·채권추심에 특화한 읽기 전용 MCP 서버**입니다. 연결한 AI에 질문하면 대한민국 법령과 판례를 찾아줍니다. 계약 당시 시행 중이던 건축법 조문, 주택 양도에 관한 조세심판례, 투자금 반환이나 추심금 분쟁을 다룬 판결을 조회할 수 있습니다.
 
 **그 밖에도 대한민국 법률 전반을 검색할 수 있습니다.** 법제처 국가법령정보 공동활용 API가 제공하는 범위에서 법령명이나 쟁점으로 검색합니다. 예를 들어 근로기준법과 부당해고 판례를 찾거나 개인정보 보호법의 제3자 제공 조문을 조회할 수 있습니다. [공식 API 활용가이드](https://open.law.go.kr/LSO/openApi/guideList.do)
@@ -114,7 +116,7 @@ npm run http             # 기본 주소 127.0.0.1:3457, MCP 경로 /mcp
 
 제품 범위와 기능별 검수 기준은 PRD에 정리했습니다. [PRD 읽기](PRD.md)
 
-서버 소스는 MIT 라이선스로 배포합니다. 조회한 법령·판례 등은 각 결과의 원문 출처와 제공기관의 이용조건을 확인하세요. [소스 라이선스](https://github.com/conoc612-a11y/airealty-lawmcp/blob/main/LICENSE) · [법제처 국가법령정보 공동활용](https://open.law.go.kr)
+서버 소스는 별도의 유료 이용 계약에 따라 제공합니다. 조회한 법령·판례 등은 각 결과의 원문 출처와 제공기관의 이용조건을 확인하세요. [소스 라이선스](https://github.com/conoc612-a11y/airealty-lawmcp/blob/main/LICENSE) · [법제처 국가법령정보 공동활용](https://open.law.go.kr)
 
 ## 노동법 상담과 로컬 스킬
 
